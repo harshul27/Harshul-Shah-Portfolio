@@ -1,9 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
 
 function App() {
   const [showModal, setShowModal] = useState(true);
   const [dontShowAgain, setDontShowAgain] = useState(false);
+
+  useEffect(() => {
+    // Check if user previously chose to hide modal
+    const hideModal = localStorage.getItem("hideModal");
+    if (hideModal === "true") {
+      setShowModal(false);
+    }
+  }, []);
 
   const handleShowContent = () => {
     if (dontShowAgain) {
