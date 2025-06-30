@@ -4,77 +4,325 @@
   flex-direction: column;
 }
 
-.header {
+/* Main container with full width and 800px height */
+.main-container {
+  width: 100%;
+  height: 800px;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
+/* Content area with relative positioning, 760px height */
+.content-area {
+  position: relative;
+  height: 760px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Background content layer - full size, with pointer events enabled for content */
+.background-layer {
+  width: 100%;
+  height: 100%;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-content {
+  max-width: 1200px;
+  width: 100%;
   padding: 2rem;
+  color: white;
   text-align: center;
 }
 
-.header h1 {
-  font-size: 2.5rem;
+.portfolio-header h1 {
+  font-size: 3rem;
   margin-bottom: 0.5rem;
+  font-weight: 700;
 }
 
-.header p {
+.portfolio-header p {
   font-size: 1.2rem;
   opacity: 0.9;
+  margin-bottom: 2rem;
 }
 
-.main-content {
-  flex: 1;
-  padding: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-.hero {
-  text-align: center;
+.hero-section {
   margin-bottom: 3rem;
 }
 
-.hero h2 {
-  font-size: 2rem;
+.hero-section h2 {
+  font-size: 2.5rem;
   margin-bottom: 1rem;
-  color: #2c3e50;
+  font-weight: 600;
 }
 
-.about,
-.projects,
-.contact {
-  margin-bottom: 2rem;
-  padding: 1.5rem;
-  background: #f8f9fa;
+.hero-section p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+.skills-section {
+  margin-bottom: 3rem;
+}
+
+.skills-section h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.skill-item {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.8rem;
   border-radius: 8px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
 }
 
-.about h3,
-.projects h3,
-.contact h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: #2c3e50;
+.projects-section h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
 }
 
-.footer {
-  background: #2c3e50;
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.project-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.project-card p {
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+/* Expand control button - positioned bottom-right */
+.expand-control {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgb(107, 114, 128);
   color: white;
-  text-align: center;
-  padding: 1rem;
-  margin-top: auto;
+  border: none;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  pointer-events: auto;
+  z-index: 10;
+  transition: background-color 0.2s ease;
 }
 
+.expand-control:hover {
+  background: rgb(87, 94, 108);
+}
+
+/* Modal overlay - full screen with dark semi-transparent background */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Modal container - centered container */
+.modal-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Modal dialog - max 500px width, light gray background */
+.modal-dialog {
+  max-width: 500px;
+  width: 100%;
+  background: rgba(130, 130, 130, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgb(213, 213, 213);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Header image placeholder */
+.header-image {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.logo-placeholder {
+  width: 64px;
+  height: 64px;
+  background: rgba(72, 161, 255, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(72, 161, 255);
+}
+
+/* Modal heading - 24px bold white text */
+.modal-heading {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 36px;
+  color: rgb(255, 255, 255);
+  margin-bottom: 16px;
+}
+
+/* Description text - 14px light gray text */
+.description-text {
+  font-size: 14px;
+  line-height: 21px;
+  color: rgb(214, 214, 214);
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+/* Checkbox section - centered flex layout */
+.checkbox-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+  accent-color: rgb(72, 161, 255);
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 14px;
+  color: rgb(214, 214, 214);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Primary action button - blue background, dark text */
+.primary-button {
+  background: rgb(72, 161, 255);
+  color: rgb(30, 30, 30);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 120px;
+}
+
+.primary-button:hover {
+  background: rgb(59, 130, 246);
+}
+
+.primary-button:active {
+  background: rgb(37, 99, 235);
+}
+
+/* Responsive design */
 @media (max-width: 768px) {
-  .header h1 {
+  .main-container {
+    height: 100vh;
+  }
+
+  .content-area {
+    height: calc(100vh - 40px);
+  }
+
+  .portfolio-content {
+    padding: 1rem;
+  }
+
+  .portfolio-header h1 {
     font-size: 2rem;
   }
 
-  .hero h2 {
+  .hero-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-dialog {
+    margin: 16px;
+    padding: 20px;
+  }
+
+  .modal-heading {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-header h1 {
     font-size: 1.5rem;
   }
 
-  .main-content {
-    padding: 1rem;
+  .hero-section h2 {
+    font-size: 1.4rem;
+  }
+
+  .skills-section h3,
+  .projects-section h3 {
+    font-size: 1.4rem;
   }
 }
