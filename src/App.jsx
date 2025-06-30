@@ -13,58 +13,20 @@ function App() {
   };
 
   const handleExpand = () => {
-    // Expand functionality can be added here
+    // Expand functionality
     console.log("Expand clicked");
   };
 
   return (
     <div className="app">
-      {/* Main container */}
+      {/* Main container with full width and 800px height */}
       <div className="main-container">
-        {/* Content area */}
+        {/* Content area with relative positioning, 760px height, pointer events disabled */}
         <div className="content-area">
-          {/* Background content layer */}
-          <div className="background-layer">
-            <div className="portfolio-content">
-              <header className="portfolio-header">
-                <h1>Harshul Shah</h1>
-                <p>Frontend Developer & Creative Designer</p>
-              </header>
+          {/* Background content layer - full size, no pointer events */}
+          <div className="background-layer"></div>
 
-              <main className="portfolio-main">
-                <section className="hero-section">
-                  <h2>Welcome to My Portfolio</h2>
-                  <p>Creating beautiful and functional digital experiences</p>
-                </section>
-
-                <section className="skills-section">
-                  <h3>Skills & Technologies</h3>
-                  <div className="skills-grid">
-                    <div className="skill-item">React</div>
-                    <div className="skill-item">JavaScript</div>
-                    <div className="skill-item">CSS</div>
-                    <div className="skill-item">Node.js</div>
-                  </div>
-                </section>
-
-                <section className="projects-section">
-                  <h3>Featured Projects</h3>
-                  <div className="project-grid">
-                    <div className="project-card">
-                      <h4>Project One</h4>
-                      <p>Description of your amazing project</p>
-                    </div>
-                    <div className="project-card">
-                      <h4>Project Two</h4>
-                      <p>Description of another great project</p>
-                    </div>
-                  </div>
-                </section>
-              </main>
-            </div>
-          </div>
-
-          {/* Expand control button */}
+          {/* Maximize/expand control button - positioned bottom-right with gray background, white icon, 6px border radius */}
           <button className="expand-control" onClick={handleExpand}>
             <svg
               width="16"
@@ -74,7 +36,7 @@ function App() {
               xmlns="http://www.w3.org/2000/svg"
             >
               <path
-                d="M21 21L15 15M3 3L9 9M21 3L15 9M3 21L9 15"
+                d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
@@ -84,60 +46,58 @@ function App() {
           </button>
         </div>
 
-        {/* Modal overlay */}
+        {/* Modal overlay - full screen with dark semi-transparent background, backdrop blur effect */}
         {showModal && (
           <div className="modal-overlay">
-            {/* Modal container */}
+            {/* Centered modal content container */}
             <div className="modal-container">
-              {/* Modal dialog */}
+              {/* Modal dialog box - max 500px width, light gray background with border, 24px padding, centered text */}
               <div className="modal-dialog">
-                {/* Header image placeholder */}
+                {/* Header image - responsive width */}
                 <div className="header-image">
-                  <div className="logo-placeholder">
-                    <svg
-                      width="48"
-                      height="48"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M12 2L2 7L12 12L22 7L12 2Z"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M2 17L12 22L22 17"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M2 12L12 17L22 12"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
+                  <svg
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M12 2L2 7L12 12L22 7L12 2Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M2 17L12 22L22 17"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M2 12L12 17L22 12"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </div>
 
-                {/* Modal heading */}
-                <h2 className="modal-heading">
+                {/* Main heading - 24px bold white text */}
+                <h1 className="modal-heading">
                   You are viewing a user-generated
-                </h2>
+                </h1>
 
-                {/* Description text */}
+                {/* Description text - 14px light gray text, left aligned */}
                 <p className="description-text">
                   This is a preview of user-generated content that was created
-                  using modern web technologies and best practices.
+                  using
                 </p>
 
-                {/* Checkbox section */}
+                {/* Checkbox section - centered flex layout with 16px bottom margin */}
                 <div className="checkbox-section">
                   <input
                     type="checkbox"
@@ -151,7 +111,7 @@ function App() {
                   </label>
                 </div>
 
-                {/* Primary action button */}
+                {/* Primary action button - blue background, dark text, 6px border radius, 24px horizontal padding */}
                 <button className="primary-button" onClick={handleShowContent}>
                   Show Content
                 </button>
