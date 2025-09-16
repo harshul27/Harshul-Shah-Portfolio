@@ -54,11 +54,11 @@ function App() {
 
         {/* Modal overlay - full screen with dark semi-transparent background, backdrop blur effect */}
         {showModal && (
-          <div className="modal-overlay">
-            {/* Centered modal content container */}
+          <div className="modal-overlay" style={{background: 'rgba(255, 0, 0, 0.5)'}}>
+            {/* DEBUG: Red background to ensure modal is visible */}
             <div className="modal-container">
               {/* Modal dialog box - max 500px width, light gray background with border, 24px padding, centered text */}
-              <div className="modal-dialog">
+              <div className="modal-dialog" style={{background: 'white', border: '3px solid red'}}>
                 {/* Builder.io logo image at the top */}
                 <div className="logo-image">
                   <img src="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F873aa9bf5d8d4960abbee6d913862e1c" alt="Builder.io Logo" width="134" height="auto" />
