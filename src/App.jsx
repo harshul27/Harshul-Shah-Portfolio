@@ -59,48 +59,19 @@ function App() {
             <div className="modal-container">
               {/* Modal dialog box - max 500px width, light gray background with border, 24px padding, centered text */}
               <div className="modal-dialog">
-                {/* Header image - responsive width */}
-                <div className="header-image">
-                  <svg
-                    width="48"
-                    height="48"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12 2L2 7L12 12L22 7L12 2Z"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M2 17L12 22L22 17"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M2 12L12 17L22 12"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                {/* Builder.io logo image at the top */}
+                <div className="logo-image">
+                  <img src="https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F873aa9bf5d8d4960abbee6d913862e1c" alt="Builder.io Logo" width="134" height="auto" />
                 </div>
 
-                {/* Main heading - 24px bold white text */}
+                {/* Main heading with purple Builder.io badge inline */}
                 <h1 className="modal-heading">
-                  You are viewing a user-generated
+                  You are viewing a user-generated <span className="builder-badge">Builder.io</span>
                 </h1>
 
-                {/* Description text - 14px light gray text, left aligned */}
+                {/* Description paragraph with underlined Builder.io link */}
                 <p className="description-text">
-                  This is a preview of user-generated content that was created
-                  using
+                  This is a preview of user-generated content that was created using <a href="https://builder.io" className="builder-link" target="_blank" rel="noopener noreferrer">Builder.io</a>
                 </p>
 
                 {/* Checkbox section - centered flex layout with 16px bottom margin */}
