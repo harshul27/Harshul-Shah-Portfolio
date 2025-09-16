@@ -111,13 +111,17 @@ body {
   z-index: 10;
 }
 
-/* Header image - responsive width */
-.header-image {
+/* Builder.io logo image at the top */
+.logo-image {
   width: 100%;
   margin-bottom: 24px;
   display: flex;
   justify-content: center;
-  color: rgb(72, 161, 255);
+}
+
+.logo-image img {
+  max-width: 134px;
+  height: auto;
 }
 
 /* Main heading - 24px bold white text */
