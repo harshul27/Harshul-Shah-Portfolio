@@ -5,13 +5,11 @@ function App() {
   const [showModal, setShowModal] = useState(true);
   const [dontShowAgain, setDontShowAgain] = useState(false);
 
-  // Force modal to show for demo purposes
-  // useEffect(() => {
-  //   const hideModal = localStorage.getItem("hideModal");
-  //   if (hideModal === "true") {
-  //     setShowModal(false);
-  //   }
-  // }, []);
+  useEffect(() => {
+    // Clear any existing localStorage to ensure modal shows
+    localStorage.removeItem("hideModal");
+    setShowModal(true);
+  }, []);
 
   const handleShowContent = () => {
     if (dontShowAgain) {
