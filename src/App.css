@@ -100,17 +100,20 @@ body {
 
 /* Modal dialog box - max 500px width, light gray background with border, 24px padding, centered text */
 .modal-dialog {
-  max-width: 500px;
-  width: 100%;
-  background: rgba(130, 130, 130, 0.2);
+  max-width: 500px !important;
+  width: 100% !important;
+  background: rgba(130, 130, 130, 0.9) !important;
   backdrop-filter: blur(20px);
-  border: 1px solid rgb(213, 213, 213);
-  border-radius: 12px;
-  padding: 24px;
-  text-align: center;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  position: relative;
-  z-index: 10;
+  border: 2px solid rgb(213, 213, 213) !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  text-align: center !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8) !important;
+  position: relative !important;
+  z-index: 1000 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }
 
 /* Builder.io logo image at the top */
