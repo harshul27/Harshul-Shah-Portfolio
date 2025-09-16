@@ -155,6 +155,18 @@ body {
   margin-bottom: 24px;
 }
 
+/* Underlined Builder.io link in description */
+.builder-link {
+  color: rgb(214, 214, 214);
+  text-decoration: underline;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.builder-link:hover {
+  opacity: 0.8;
+}
+
 /* Checkbox section - centered flex layout with 16px bottom margin */
 .checkbox-section {
   display: flex;
